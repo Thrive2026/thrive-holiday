@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Thrive Christmas Game</title>
+<title>The Thrive Holiday Game</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -218,12 +218,21 @@ const HEAD_ELF = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAU
 
 const DEFAULT_ROUNDS = [
  {name:"Who’s most likely to?", kind:"likely", play:8,
-  hint:"Everyone votes for a coworker on their phone. Every question is a compliment.",
+  hint:"Everyone votes for a coworker on their phone. All in good fun.",
   items:[
+  "Who’s most likely to reply-all to the whole agency by accident?",
+  "Who’s most likely to keep talking while still on mute?",
+  "Who’s most likely to have 47 browser tabs open right now?",
+  "Who’s most likely to turn a 5-minute check-in into a 45-minute story?",
+  "Who’s most likely to get lost driving somewhere they’ve been 10 times?",
+  "Who’s most likely to have the most chaotic computer desktop?",
+  "Who’s most likely to still be wrapping gifts at midnight?",
+  "Who’s most likely to lose their phone while it’s in their hand?",
+  "Who’s most likely to laugh at their own joke before the punchline?",
+  "Who’s most likely to send a text to the wrong group chat?",
   "Who’s most likely to show up to the party in a full Santa suit?",
   "Who’s most likely to win a karaoke battle?",
   "Who’s most likely to decorate their desk for every holiday?",
-  "Who’s most likely to bring homemade cookies for the whole team?",
   "Who’s most likely to survive a zombie apocalypse?",
   "Who’s most likely to become famous someday?",
   "Who’s most likely to hype everyone up in the group chat?",
@@ -236,15 +245,11 @@ const DEFAULT_ROUNDS = [
   "Who’s most likely to fix the printer when nobody else can?",
   "Who’s most likely to make a new friend in any waiting room?",
   "Who’s most likely to show up with coffee for everyone?",
-  "Who’s most likely to have the best playlist?",
   "Who’s most likely to star in a holiday movie?",
-  "Who’s most likely to be the first to volunteer to help?",
-  "Who’s most likely to make everyone laugh on a tough day?",
-  "Who’s most likely to give the most thoughtful gift?",
   "Who’s most likely to talk their way onto Santa’s sleigh?",
-  "Who’s most likely to keep a desk plant alive the longest?",
   "Who’s most likely to win a snowball fight?",
-  "Who’s most likely to stay calm in any chaos?"]},
+  "Who’s most likely to get tangled up in the holiday lights?",
+  "Who’s most likely to fall asleep during the holiday movie?"]},
  {name:"Elf Name Factory", kind:"write", play:4,
   hint:"Everyone writes an answer on their phone, then votes for the best one. Keep it work-friendly!",
   items:[
@@ -253,7 +258,7 @@ const DEFAULT_ROUNDS = [
   "Name a brand-new holiday candy flavor.",
   "Name the Thrive holiday band.",
   "Write Santa’s out-of-office message.",
-  "Pitch a Christmas movie that got rejected.",
+  "Pitch a holiday movie that got rejected.",
   "What do the elves call their Monday morning meeting?",
   "What’s the gift on the 13th day of Christmas?",
   "Write a fortune cookie message for 2027.",
@@ -267,7 +272,7 @@ const DEFAULT_ROUNDS = [
   "Hot cocoa / Apple cider",
   "Ugly sweater / Matching pajamas",
   "Snow day / Beach day",
-  "Christmas music in November / Not until December",
+  "Holiday music in November / Not until December",
   "Gift card / Surprise gift",
   "Elf / Home Alone",
   "Cookies / Pie",
@@ -282,7 +287,7 @@ const KIND_LABEL = {likely:"Vote for a coworker", write:"Write it, then vote", p
 const COLORS = ["#fccc1a","#4ab648","#d84699","#7fa0ff","#ff8a3d","#9b6bff","#21c1b6","#ff6b6b","#a3e635","#ffb3d9","#8fd3ff","#f5a524","#c084fc","#34d399"];
 const ELF_A = ["Jingle", "Twinkle", "Sparkle", "Tinsel", "Snowflake", "Sugarplum", "Peppermint", "Cocoa", "Frosty", "Merry", "Buddy", "Pudding", "Gumdrop", "Holly", "Cinnamon", "Sprinkles", "Noodle", "Biscuit", "Cranberry", "Marshmallow", "Pickle", "Waffles", "Jolly", "Fizzy", "Nutmeg", "Mittens", "Pinecone", "Cupcake", "Toffee", "Snickers", "Butterscotch", "Muffin", "Nougat", "Clementine", "Pistachio", "Dumpling", "Velvet", "Glitter", "Fudge", "Ginger", "Candy", "Cookie", "Truffle", "Bramble", "Pebble", "Tootsie", "Bubbles", "Juniper", "Poppy", "Winter", "Icicle", "Starlight", "Chestnut", "Sleigh", "Pom-Pom", "Twizzle", "Doodle", "Taffy", "Maple", "Sparky"];
 const ELF_B = ["McJingles", "Toffeetoes", "Snickerdoodle", "Candycane", "Glitterboots", "Frostingtop", "Mistletoe", "Puddingpop", "Gingersnap", "Sparkleberry", "Wrappington", "Tinselworth", "Cocoabean", "Fuzzyslippers", "Snowglobe", "Twinkletoes", "Sugarcookie", "Hollyberry", "Gingerbread", "Merryweather", "Stockingstuffer", "Elfington", "Jinglesworth", "Sleighbells", "Peppernose", "Frostyfeet", "Mittenstein", "Snowberry", "Gumdropper", "Cheerwhistle", "Bellringer", "Ribbonwrap", "Pinesworth", "Starsprinkle", "Cookiecrumb", "Hotcocoa", "Wreathington", "Garlandson", "Snowmuffin", "Icicletoes", "Plumpudding", "Merrywinkle", "Giftwrapper", "Toymaker", "Jollybean", "Tinkerbells", "Snowcone", "Candlewick", "Sugarsnap", "Warmmittens", "Northpole", "Reindeer-Rider", "Snowdrift", "Bowtie", "Yuletide", "Sprucewood", "Mitten-Muffin", "Cranberry-Crunch", "Sockington", "Hollyjolly"];
-const NOPE = /\b(fuck\w*|f+u+c+k+\w*|shit\w*|bullshit|bitch\w*|cunts?|dicks?|cocks?|puss(y|ies)|ass(hole)?s?|bastards?|sluts?|whores?|fags?|faggots?|nigg\w*|retard\w*|porn\w*|sex(y|ual)?|penis\w*|vagina\w*|boobs?|tits?|dildos?|rap(e|ed|ist)|nazis?|kys|kill yourself|wtf|stfu|damn|hell|drunk\w*|beers?|wines?|vodka|whiske?y|booze\w*|tequila|hungover|hangover|weed|stoned|cocaine|coke|meth|heroin|crack|pills?|420|shots?|wasted|blackout|rehab|relapse\w*|crazy|psycho|insane|nuts|nutter|fat|ugly|stupid|idiot|dumb|loser)\b/i;
+const NOPE = /\b(fuck\w*|f+u+c+k+\w*|shit\w*|bullshit|bitch\w*|cunts?|dicks?|cocks?|puss(y|ies)|ass(hole)?s?|bastards?|sluts?|whores?|fags?|faggots?|nigg\w*|retard\w*|porn\w*|sex(y|ual)?|penis\w*|vagina\w*|boobs?|tits?|dildos?|rap(e|ed|ist)|nazis?|kys|kill yourself|wtf|stfu|damn|hell|drunk\w*|beers?|wines?|vodka|whiske?y|booze\w*|tequila|hungover|hangover|weed|stoned|cocaine|coke|meth|heroin|crack|pills?|420|shots?|wasted|blackout|rehab|relapse\w*|crazy|psycho|insane|nutter|fat|ugly|stupid|idiot|dumb|loser)\b/i;
 
 function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function shuffleArr(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
@@ -328,7 +333,7 @@ function renderSetup(){
     <header class="hero">
       <span class="logo"><img src="${LOGO}" alt="Thrive Peer Recovery Services"></span>
       <div>
-        <h1 class="display">The ${ev()} Christmas Game<small>Most likely to · Elf Name Factory · This or That</small></h1>
+        <h1 class="display">The ${ev()} Holiday Game<small>Most likely to · Elf Name Factory · This or That</small></h1>
         <p>Everyone plays from their own phone. The big screen shows a QR code, phones join, and the screen reveals what the team really thinks.</p>
       </div>
       ${headElf()}
@@ -457,7 +462,7 @@ function flash(t){ let el=document.getElementById("hstatus"); if(!el){ el=docume
 
 async function fetchPlayers(){
   if(!S.live) return;
-  const {data, error} = await sb.from("tx_players").select("pid,name,elf,joined_at,ballot").eq("code", S.live.code).order("joined_at", {ascending:true});
+  const {data, error} = await sb.from("tx_players").select("pid,name,elf,joined_at").eq("code", S.live.code).order("joined_at", {ascending:true});
   if(!error && data) H.players = data;
 }
 function ballotNames(){
@@ -762,7 +767,7 @@ function drawCornerQR(){
   } else c.innerHTML = "";
 }
 function render(){
-  document.title = "The " + (S.event || "Thrive") + " Christmas Game";
+  document.title = "The " + (S.event || "Thrive") + " Holiday Game";
   document.getElementById("sound").hidden = S.phase === "setup";
   window.scrollTo(0,0);
   drawCornerQR();
@@ -829,7 +834,6 @@ async function phoneElfPicker(name){
     <div class="pbtns" id="eo" role="radiogroup" aria-label="Elf name choices"></div>
     <button class="btn ghost" id="shuf">🎲 Shuffle</button>
     <input type="text" id="own" maxlength="30" autocomplete="off" aria-label="Or make up your own elf name" placeholder="Or make up your own">
-    <label class="check" style="justify-content:center;color:#fff"><input type="checkbox" id="onballot" checked> Put me on the “Most likely to” ballot</label>
     <p class="err" id="err" role="alert"></p>
     <button class="btn green" id="join">Join as <span id="jn"></span></button>
     <button class="link" id="back">Change my name</button>`);
@@ -853,7 +857,7 @@ async function phoneElfPicker(name){
     const elf = clean(own.value).slice(0,30) || chosen;
     if(naughty(elf)){ document.getElementById("err").textContent = "Let’s keep it work-friendly. Try another elf name."; return; }
     const btn = document.getElementById("join"); btn.disabled = true;
-    const {error} = await sb.from("tx_players").insert({code:ROOM, pid:P.pid, name, elf, ballot:document.getElementById("onballot").checked});
+    const {error} = await sb.from("tx_players").insert({code:ROOM, pid:P.pid, name, elf});
     if(error && /elf/i.test(error.message||"")){
       btn.disabled = false; taken.add(elf.toLowerCase());
       if(clean(own.value)){ document.getElementById("err").textContent = "Another elf already took that name! Try a different one."; }
